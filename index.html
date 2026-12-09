@@ -387,12 +387,12 @@
   .diagram-card.is-planned { border-style: dashed; }
   .arch { position: relative; display: grid; grid-template-columns: 1fr 64px 1.5fr 64px 1fr; align-items: stretch; }
   .arch-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
-  .arch-svg path { fill: none; stroke: color-mix(in srgb, var(--color-accent) 55%, var(--color-border-strong)); stroke-width: 1.6; stroke-dasharray: 4 5; animation: archDash 1.2s linear infinite; }
-  .arch-svg path.data { stroke: color-mix(in srgb, var(--color-gain) 55%, var(--color-border-strong)); }
+  .arch-svg > path { fill: none; stroke: color-mix(in srgb, var(--color-accent) 75%, transparent); stroke-width: 1.6; stroke-dasharray: 4 5; animation: archDash 1.2s linear infinite; }
+  .arch-svg > path.data { stroke: color-mix(in srgb, var(--color-gain) 75%, transparent); }
   .arch-svg circle { fill: var(--color-accent); filter: drop-shadow(0 0 4px var(--color-accent)); }
   .arch-svg circle.data { fill: var(--color-gain); filter: drop-shadow(0 0 4px var(--color-gain)); }
   @keyframes archDash { to { stroke-dashoffset: -18; } }
-  @media (prefers-reduced-motion: reduce) { .arch-svg path { animation: none; } .arch-svg circle { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .arch-svg > path { animation: none; } .arch-svg circle { display: none; } }
   .arch-legend { display: flex; gap: 16px; margin-top: 10px; font-family: var(--font-mono); font-size: 10.5px; color: var(--color-text-muted); }
   .arch-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
   .arch-col .arch-box { position: relative; z-index: 3; }
@@ -915,6 +915,128 @@
     <button class="phone-dot" data-phone-dot="4"></button>
   </div>
 </section>
+
+
+<!-- ════════════════════════════ ARCHITECTURE ════════════════════════════ -->
+<section class="arch-section">
+  <div class="container">
+    <div class="sec-header" data-reveal>
+      <span class="sec-label">Under the hood</span>
+      <h2 class="sec-heading">How Babylon<br />works.</h2>
+    </div>
+<div class="diagram-card">
+          <div class="arch">
+            <div class="arch-col">
+              <div class="t">Consumers</div>
+              <div class="arch-box" data-a="claude"><b><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></svg>Claude</b><span>claude.ai · Desktop · Code</span><span class="via">→ MCP</span></div>
+              <div class="arch-box" data-a="llm"><b><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Other LLMs</b><span>ChatGPT or any MCP client</span><span class="via">→ MCP</span></div>
+              <div class="arch-box" data-a="apps"><b><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Apps</b><span>Dashboard, own app</span><span class="via">→ API</span></div>
+            </div>
+            <div class="arch-arrow"></div>
+            <div class="arch-col core">
+              <div class="t">Babylon</div>
+              <div class="arch-core">
+                <div class="arch-box" data-a="mcp"><b><svg class="ic" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>MCP server</b><span>tools for your AI assistant</span></div>
+                <div class="arch-box" data-a="api"><b><svg class="ic" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>API</b><span>for apps and dashboards</span></div>
+                <div class="arch-box" data-a="svc"><b><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg>Services</b><span>FIFO · P&amp;L · rebalancing · imports · profile</span><span>exact, deterministic math. AI and apps share the same engine</span></div>
+                <div class="arch-box db" data-a="db"><b><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database</b><span>your transactions, targets and profile</span></div>
+                <div class="arch-box" data-a="worker"><b><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Worker</b><span>keeps prices and portfolio history up to date</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow"></div>
+            <div class="arch-col integ">
+              <div class="t">Integrations</div>
+              <div class="arch-box" data-a="tr"><b><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg>Trade Republic</b><span>transactions CSV</span><span class="via">import</span></div>
+              <div class="arch-box" data-a="revx"><b><svg class="ic" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Revolut X</b><span>via the Claude connector (Babylon stores no credentials)</span><span class="via">import</span></div>
+              <div class="arch-box" data-a="wal"><b><svg class="ic" viewBox="0 0 24 24"><path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15v14H5a2 2 0 0 1-2-2V5"/><path d="M16 14h.01"/></svg>Self-custody wallets</b><span>on-chain ETH · BTC · SOL balances</span><span class="via">direct read</span></div>
+              <div class="arch-sub">Market data</div>
+              <div class="arch-box" data-a="mkt"><b><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>Market feeds</b><span>prices · exchange rates</span></div>
+            </div>
+          </div>
+          <div class="arch-legend"><span><i style="background:var(--color-accent)"></i>client request</span><span><i style="background:var(--color-gain)"></i>data flowing into Babylon</span></div>
+          <p class="arch-foot">Clients never calculate amounts: they ask and display. All the math lives in Babylon's services.</p>
+          <script>
+          (function () {
+            const arch = document.querySelector('.arch');
+            if (!arch) return;
+            const NS = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(NS, 'svg');
+            svg.setAttribute('class', 'arch-svg');
+            arch.appendChild(svg);
+            // [from, to, kind, fromSide, toSide]  sides: r l t b
+            // [from, to, kind, fromSide, toSide, fromPos, toPos]  pos = fraction along the edge, so lines sharing an edge never overlap
+            const LINKS = [
+              ['claude', 'mcp', 'req', 'r', 'l', .5, .32],
+              ['llm', 'mcp', 'req', 'r', 'l', .5, .68],
+              ['apps', 'api', 'req', 'r', 'l', .5, .5],
+              ['mcp', 'svc', 'req', 'r', 'l', .5, .3],
+              ['api', 'svc', 'req', 'r', 'l', .5, .7],
+              ['svc', 'db', 'req', 'b', 't', .5, 'x'],
+              ['worker', 'db', 'data', 't', 'b', .5, 'x'],
+              ['tr', 'svc', 'data', 'l', 'r', .5, .25],
+              ['revx', 'svc', 'data', 'l', 'r', .5, .5],
+              ['wal', 'svc', 'data', 'l', 'r', .5, .75],
+              ['mkt', 'worker', 'data', 'l', 'r', .5, .5],
+            ];
+            const marker = (id, color) => `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" style="fill:${color}"/></marker>`;
+            const el = id => arch.querySelector('[data-a="' + id + '"]');
+            function pt(r, side, base, f) {
+              const x0 = r.left - base.left, y0 = r.top - base.top;
+              if (side === 'r') return [x0 + r.width, y0 + r.height * f];
+              if (side === 'l') return [x0, y0 + r.height * f];
+              if (side === 't') return [x0 + r.width * f, y0];
+              return [x0 + r.width * f, y0 + r.height];
+            }
+            function draw() {
+              const base = arch.getBoundingClientRect();
+              if (!base.width || getComputedStyle(svg).display === 'none') return;
+              const cs = getComputedStyle(arch);
+              svg.innerHTML = '<defs>' + marker('am-req', 'var(--color-accent)') + marker('am-data', 'var(--color-gain)') + '</defs>';
+              LINKS.forEach(([a, b, kind, sa, sb, fa, fb], i) => {
+                const ea = el(a), eb = el(b);
+                if (!ea || !eb) return;
+                const [x1, y1] = pt(ea.getBoundingClientRect(), sa, base, fa);
+                const rb = eb.getBoundingClientRect();
+                let [x2, y2] = pt(rb, sb, base, fb === 'x' ? .5 : fb);
+                if (fb === 'x') x2 = x1; // straight vertical drop onto a wide box
+                const horiz = sa === 'r' || sa === 'l';
+                const k = horiz ? Math.max(30, Math.abs(x2 - x1) / 2) : Math.max(12, Math.abs(y2 - y1) / 2);
+                const c1 = horiz ? [x1 + (sa === 'r' ? k : -k), y1] : [x1, y1 + (sa === 'b' ? k : -k)];
+                const c2 = horiz ? [x2 + (sb === 'l' ? -k : k), y2] : [x2, y2 + (sb === 't' ? -k : k)];
+                const d = `M${x1},${y1} C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${x2},${y2}`;
+                const p = document.createElementNS(NS, 'path');
+                p.setAttribute('d', d);
+                p.setAttribute('class', kind);
+                p.setAttribute('marker-end', 'url(#am-' + kind + ')');
+                svg.appendChild(p);
+                for (let j = 0; j < 2; j++) {
+                  const c = document.createElementNS(NS, 'circle');
+                  c.setAttribute('r', '3');
+                  c.setAttribute('class', kind);
+                  const m = document.createElementNS(NS, 'animateMotion');
+                  const dur = kind === 'req' ? 2.2 : 2.8;
+                  m.setAttribute('dur', dur + 's');
+                  m.setAttribute('begin', (-(i * 0.37 + j * dur / 2) % dur) + 's');
+                  m.setAttribute('repeatCount', 'indefinite');
+                  m.setAttribute('path', d);
+                  c.appendChild(m);
+                  svg.appendChild(c);
+                }
+              });
+            }
+            let raf;
+            const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+            new ResizeObserver(schedule).observe(arch);
+            window.addEventListener('resize', schedule);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+            schedule();
+          })();
+          </script>
+        </div>
+  </div>
+</section>
+
+
 
 
 <!-- ════════════════════════════ WEB APP ════════════════════════════ -->
@@ -1844,128 +1966,6 @@
       </div><!-- /hiw-phones -->
     </div><!-- /hiw-stage-outer -->
 
-  </div>
-</section>
-
-
-
-
-<!-- ════════════════════════════ ARCHITECTURE ════════════════════════════ -->
-<section class="arch-section">
-  <div class="container">
-    <div class="sec-header" data-reveal>
-      <span class="sec-label">Under the hood</span>
-      <h2 class="sec-heading">How Babylon<br />works.</h2>
-    </div>
-<div class="diagram-card">
-          <div class="arch">
-            <div class="arch-col">
-              <div class="t">Consumers</div>
-              <div class="arch-box" data-a="claude"><b><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></svg>Claude</b><span>claude.ai · Desktop · Code</span><span class="via">→ MCP</span></div>
-              <div class="arch-box" data-a="llm"><b><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Other LLMs</b><span>ChatGPT or any MCP client</span><span class="via">→ MCP</span></div>
-              <div class="arch-box" data-a="apps"><b><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Apps</b><span>Dashboard, own app</span><span class="via">→ API</span></div>
-            </div>
-            <div class="arch-arrow"></div>
-            <div class="arch-col core">
-              <div class="t">Babylon</div>
-              <div class="arch-core">
-                <div class="arch-box" data-a="mcp"><b><svg class="ic" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>MCP server</b><span>tools for your AI assistant</span></div>
-                <div class="arch-box" data-a="api"><b><svg class="ic" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>API</b><span>for apps and dashboards</span></div>
-                <div class="arch-box" data-a="svc"><b><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg>Services</b><span>FIFO · P&amp;L · rebalancing · imports · profile</span><span>exact, deterministic math. AI and apps share the same engine</span></div>
-                <div class="arch-box db" data-a="db"><b><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database</b><span>your transactions, targets and profile</span></div>
-                <div class="arch-box" data-a="worker"><b><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Worker</b><span>keeps prices and portfolio history up to date</span></div>
-              </div>
-            </div>
-            <div class="arch-arrow"></div>
-            <div class="arch-col integ">
-              <div class="t">Integrations</div>
-              <div class="arch-box" data-a="tr"><b><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg>Trade Republic</b><span>transactions CSV</span><span class="via">import</span></div>
-              <div class="arch-box" data-a="revx"><b><svg class="ic" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Revolut X</b><span>via the Claude connector (Babylon stores no credentials)</span><span class="via">import</span></div>
-              <div class="arch-box" data-a="wal"><b><svg class="ic" viewBox="0 0 24 24"><path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15v14H5a2 2 0 0 1-2-2V5"/><path d="M16 14h.01"/></svg>Self-custody wallets</b><span>on-chain ETH · BTC · SOL balances</span><span class="via">direct read</span></div>
-              <div class="arch-sub">Market data</div>
-              <div class="arch-box" data-a="mkt"><b><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>Market feeds</b><span>prices · exchange rates</span></div>
-            </div>
-          </div>
-          <div class="arch-legend"><span><i style="background:var(--color-accent)"></i>client request</span><span><i style="background:var(--color-gain)"></i>data flowing into Babylon</span></div>
-          <p class="arch-foot">Clients never calculate amounts: they ask and display. All the math lives in Babylon's services.</p>
-          <script>
-          (function () {
-            const arch = document.querySelector('.arch');
-            if (!arch) return;
-            const NS = 'http://www.w3.org/2000/svg';
-            const svg = document.createElementNS(NS, 'svg');
-            svg.setAttribute('class', 'arch-svg');
-            arch.appendChild(svg);
-            // [from, to, kind, fromSide, toSide]  sides: r l t b
-            // [from, to, kind, fromSide, toSide, fromPos, toPos]  pos = fraction along the edge, so lines sharing an edge never overlap
-            const LINKS = [
-              ['claude', 'mcp', 'req', 'r', 'l', .5, .32],
-              ['llm', 'mcp', 'req', 'r', 'l', .5, .68],
-              ['apps', 'api', 'req', 'r', 'l', .5, .5],
-              ['mcp', 'svc', 'req', 'r', 'l', .5, .3],
-              ['api', 'svc', 'req', 'r', 'l', .5, .7],
-              ['svc', 'db', 'req', 'b', 't', .5, 'x'],
-              ['worker', 'db', 'data', 't', 'b', .5, 'x'],
-              ['tr', 'svc', 'data', 'l', 'r', .5, .25],
-              ['revx', 'svc', 'data', 'l', 'r', .5, .5],
-              ['wal', 'svc', 'data', 'l', 'r', .5, .75],
-              ['mkt', 'worker', 'data', 'l', 'r', .5, .5],
-            ];
-            const marker = (id, color) => `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="${color}"/></marker>`;
-            const el = id => arch.querySelector('[data-a="' + id + '"]');
-            function pt(r, side, base, f) {
-              const x0 = r.left - base.left, y0 = r.top - base.top;
-              if (side === 'r') return [x0 + r.width, y0 + r.height * f];
-              if (side === 'l') return [x0, y0 + r.height * f];
-              if (side === 't') return [x0 + r.width * f, y0];
-              return [x0 + r.width * f, y0 + r.height];
-            }
-            function draw() {
-              const base = arch.getBoundingClientRect();
-              if (!base.width || getComputedStyle(svg).display === 'none') return;
-              const cs = getComputedStyle(arch);
-              svg.innerHTML = '<defs>' + marker('am-req', cs.getPropertyValue('--color-accent')) + marker('am-data', cs.getPropertyValue('--color-gain')) + '</defs>';
-              LINKS.forEach(([a, b, kind, sa, sb, fa, fb], i) => {
-                const ea = el(a), eb = el(b);
-                if (!ea || !eb) return;
-                const [x1, y1] = pt(ea.getBoundingClientRect(), sa, base, fa);
-                const rb = eb.getBoundingClientRect();
-                let [x2, y2] = pt(rb, sb, base, fb === 'x' ? .5 : fb);
-                if (fb === 'x') x2 = x1; // straight vertical drop onto a wide box
-                const horiz = sa === 'r' || sa === 'l';
-                const k = horiz ? Math.max(30, Math.abs(x2 - x1) / 2) : Math.max(12, Math.abs(y2 - y1) / 2);
-                const c1 = horiz ? [x1 + (sa === 'r' ? k : -k), y1] : [x1, y1 + (sa === 'b' ? k : -k)];
-                const c2 = horiz ? [x2 + (sb === 'l' ? -k : k), y2] : [x2, y2 + (sb === 't' ? -k : k)];
-                const d = `M${x1},${y1} C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${x2},${y2}`;
-                const p = document.createElementNS(NS, 'path');
-                p.setAttribute('d', d);
-                p.setAttribute('class', kind);
-                p.setAttribute('marker-end', 'url(#am-' + kind + ')');
-                svg.appendChild(p);
-                for (let j = 0; j < 2; j++) {
-                  const c = document.createElementNS(NS, 'circle');
-                  c.setAttribute('r', '3');
-                  c.setAttribute('class', kind);
-                  const m = document.createElementNS(NS, 'animateMotion');
-                  const dur = kind === 'req' ? 2.2 : 2.8;
-                  m.setAttribute('dur', dur + 's');
-                  m.setAttribute('begin', (-(i * 0.37 + j * dur / 2) % dur) + 's');
-                  m.setAttribute('repeatCount', 'indefinite');
-                  m.setAttribute('path', d);
-                  c.appendChild(m);
-                  svg.appendChild(c);
-                }
-              });
-            }
-            let raf;
-            const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
-            new ResizeObserver(schedule).observe(arch);
-            window.addEventListener('resize', schedule);
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-            schedule();
-          })();
-          </script>
-        </div>
   </div>
 </section>
 
