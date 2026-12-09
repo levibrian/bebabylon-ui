@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qué es Babylon — Babylon</title>
+<meta name="theme-color" content="#080808">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --color-bg-surface:#101010; --color-bg-elevated:#1a1a1a; --color-text-primary:#fff; --color-text-secondary:#a3a3a3; --color-text-muted:#525252; --color-border:rgba(255,255,255,.08); --color-border-strong:rgba(255,255,255,.14); --color-gain:#10b981; --color-accent:#7c3aed; --font-sans:'Inter',system-ui,sans-serif; --font-mono:'JetBrains Mono',monospace; --radius-md:6px; --radius-lg:10px; }
+  body { margin:0; padding:40px; background:#080808; color:var(--color-text-primary); font-family:var(--font-sans); }
+  .diagram-card { background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
+  .diagram-card.is-planned { border-style: dashed; }
+  .arch { position: relative; display: grid; grid-template-columns: 1fr 64px 1.5fr 64px 1fr; align-items: stretch; }
+  .arch-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+  .arch-svg path { fill: none; stroke: color-mix(in srgb, var(--color-accent) 55%, var(--color-border-strong)); stroke-width: 1.6; stroke-dasharray: 4 5; animation: archDash 1.2s linear infinite; }
+  .arch-svg path.data { stroke: color-mix(in srgb, var(--color-gain) 55%, var(--color-border-strong)); }
+  .arch-svg circle { fill: var(--color-accent); filter: drop-shadow(0 0 4px var(--color-accent)); }
+  .arch-svg circle.data { fill: var(--color-gain); filter: drop-shadow(0 0 4px var(--color-gain)); }
+  @keyframes archDash { to { stroke-dashoffset: -18; } }
+  @media (prefers-reduced-motion: reduce) { .arch-svg path { animation: none; } .arch-svg circle { display: none; } }
+  .arch-legend { display: flex; gap: 16px; margin-top: 10px; font-family: var(--font-mono); font-size: 10.5px; color: var(--color-text-muted); }
+  .arch-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .arch-col .arch-box { position: relative; z-index: 3; }
+  .arch-core { display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px 34px; }
+  .arch-core [data-a="mcp"] { grid-column: 1; grid-row: 1; }
+  .arch-core [data-a="api"] { grid-column: 1; grid-row: 2; }
+  .arch-core [data-a="svc"] { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: center; }
+  .arch-core [data-a="db"] { grid-column: 1 / -1; grid-row: 3; }
+  .arch-core [data-a="worker"] { grid-column: 1 / -1; grid-row: 4; }
+  .arch .arch-box > b { display: flex; align-items: center; gap: 8px; }
+  .arch .arch-box > b .ic { margin-right: 2px; }
+  .arch-box .ic { width: 15px; height: 15px; flex: none; fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .arch-col.integ .arch-box .ic { stroke: var(--color-gain); }
+  @media (max-width: 860px) { .arch-core { grid-template-columns: 1fr; gap: 8px; } .arch-core > * { grid-column: 1 !important; grid-row: auto !important; } }
+  @media (max-width: 860px) { .arch { grid-template-columns: 1fr; gap: 14px; } .arch-arrow, .arch-svg { display: none; } }
+  .arch-col { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--color-bg-surface); }
+  .arch-col.core { border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); background: color-mix(in srgb, var(--color-accent) 5%, var(--color-bg-surface)); }
+  .arch-col > .t { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 2px; }
+  .arch-col.core > .t { color: var(--color-accent); }
+  .arch-box { border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); padding: 9px 11px; background: var(--color-bg-elevated); }
+  .arch-box b { display: block; font-size: 13px; font-weight: 600; color: var(--color-text-primary); }
+  .arch-box span { display: block; font-size: 11.5px; color: var(--color-text-muted); margin-top: 2px; }
+  .arch-box .via { font-family: var(--font-mono); font-size: 10.5px; color: var(--color-accent); }
+  .arch-core-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .arch-link { text-align: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--color-text-muted); }
+  .arch-box.db { border-style: dashed; }
+  .arch-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); margin-top: 6px; }
+  .arch-arrow { display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); font-size: 16px; }
+  .arch-foot { margin: 12px 0 0; font-size: 12px; color: var(--color-text-muted); }
+</style></head><body>
+<!-- Diagrama "Qué es Babylon", extraído del Product Hub (09/12/2026). Autocontenido: HTML + CSS + JS sin dependencias. Tokens de babylon-tokens (modo oscuro). -->
+<div class="diagram-card">
+          <div class="arch">
+            <div class="arch-col">
+              <div class="t">Consumers</div>
+              <div class="arch-box" data-a="claude"><b><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></svg>Claude</b><span>claude.ai · Desktop · Code</span><span class="via">→ MCP · OAuth</span></div>
+              <div class="arch-box" data-a="llm"><b><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Otro LLM</b><span>ChatGPT u otro cliente MCP</span><span class="via">→ MCP · OAuth</span></div>
+              <div class="arch-box" data-a="apps"><b><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Apps</b><span>Dashboard, app propia</span><span class="via">→ REST API · JWT</span></div>
+            </div>
+            <div class="arch-arrow"></div>
+            <div class="arch-col core">
+              <div class="t">Babylon</div>
+              <div class="arch-core">
+                <div class="arch-box" data-a="mcp"><b><svg class="ic" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>MCP server</b><span>babylon-mcp · tools + OAuth</span></div>
+                <div class="arch-box" data-a="api"><b><svg class="ic" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>REST API</b><span>babylon-api · /api/v1</span></div>
+                <div class="arch-box" data-a="svc"><b><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg>Servicios</b><span>FIFO · P&amp;L · rebalanceo · imports · perfil</span><span>decimal, determinístico. MCP y API usan los mismos, en proceso</span></div>
+                <div class="arch-box db" data-a="db"><b><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>PostgreSQL</b><span>transacciones, targets, perfil, wallets</span></div>
+                <div class="arch-box" data-a="worker"><b><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Worker</b><span>precios y snapshots cada hora (Quartz)</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow"></div>
+            <div class="arch-col integ">
+              <div class="t">Integraciones</div>
+              <div class="arch-box" data-a="tr"><b><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg>Trade Republic</b><span>CSV de transacciones</span><span class="via">import_trade_republic_csv</span></div>
+              <div class="arch-box" data-a="revx"><b><svg class="ic" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Revolut X</b><span>vía el conector de Claude (Babylon no guarda credenciales)</span><span class="via">import_revolut_x_transactions</span></div>
+              <div class="arch-box" data-a="wal"><b><svg class="ic" viewBox="0 0 24 24"><path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15v14H5a2 2 0 0 1-2-2V5"/><path d="M16 14h.01"/></svg>External wallets</b><span>MetaMask: saldo on-chain ETH · BTC · SOL</span><span class="via">lectura directa</span></div>
+              <div class="arch-sub">Datos de mercado</div>
+              <div class="arch-box" data-a="mkt"><b><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>Yahoo Finance · Frankfurter</b><span>precios · tipo de cambio USD→EUR</span></div>
+            </div>
+          </div>
+          <div class="arch-legend"><span><i style="background:var(--color-accent)"></i>request de un cliente</span><span><i style="background:var(--color-gain)"></i>datos que entran a Babylon</span></div>
+          <p class="arch-foot">Los clientes nunca calculan montos: piden y muestran. Toda la cuenta vive en los servicios de Babylon.</p>
+          <script>
+          (function () {
+            const arch = document.querySelector('.arch');
+            if (!arch) return;
+            const NS = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(NS, 'svg');
+            svg.setAttribute('class', 'arch-svg');
+            arch.appendChild(svg);
+            // [from, to, kind, fromSide, toSide]  sides: r l t b
+            // [from, to, kind, fromSide, toSide, fromPos, toPos]  pos = fraction along the edge, so lines sharing an edge never overlap
+            const LINKS = [
+              ['claude', 'mcp', 'req', 'r', 'l', .5, .32],
+              ['llm', 'mcp', 'req', 'r', 'l', .5, .68],
+              ['apps', 'api', 'req', 'r', 'l', .5, .5],
+              ['mcp', 'svc', 'req', 'r', 'l', .5, .3],
+              ['api', 'svc', 'req', 'r', 'l', .5, .7],
+              ['svc', 'db', 'req', 'b', 't', .5, 'x'],
+              ['worker', 'db', 'data', 't', 'b', .5, 'x'],
+              ['tr', 'svc', 'data', 'l', 'r', .5, .25],
+              ['revx', 'svc', 'data', 'l', 'r', .5, .5],
+              ['wal', 'svc', 'data', 'l', 'r', .5, .75],
+              ['mkt', 'worker', 'data', 'l', 'r', .5, .5],
+            ];
+            const marker = (id, color) => `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="${color}"/></marker>`;
+            const el = id => arch.querySelector('[data-a="' + id + '"]');
+            function pt(r, side, base, f) {
+              const x0 = r.left - base.left, y0 = r.top - base.top;
+              if (side === 'r') return [x0 + r.width, y0 + r.height * f];
+              if (side === 'l') return [x0, y0 + r.height * f];
+              if (side === 't') return [x0 + r.width * f, y0];
+              return [x0 + r.width * f, y0 + r.height];
+            }
+            function draw() {
+              const base = arch.getBoundingClientRect();
+              if (!base.width || getComputedStyle(svg).display === 'none') return;
+              const cs = getComputedStyle(arch);
+              svg.innerHTML = '<defs>' + marker('am-req', cs.getPropertyValue('--color-accent')) + marker('am-data', cs.getPropertyValue('--color-gain')) + '</defs>';
+              LINKS.forEach(([a, b, kind, sa, sb, fa, fb], i) => {
+                const ea = el(a), eb = el(b);
+                if (!ea || !eb) return;
+                const [x1, y1] = pt(ea.getBoundingClientRect(), sa, base, fa);
+                const rb = eb.getBoundingClientRect();
+                let [x2, y2] = pt(rb, sb, base, fb === 'x' ? .5 : fb);
+                if (fb === 'x') x2 = x1; // straight vertical drop onto a wide box
+                const horiz = sa === 'r' || sa === 'l';
+                const k = horiz ? Math.max(30, Math.abs(x2 - x1) / 2) : Math.max(12, Math.abs(y2 - y1) / 2);
+                const c1 = horiz ? [x1 + (sa === 'r' ? k : -k), y1] : [x1, y1 + (sa === 'b' ? k : -k)];
+                const c2 = horiz ? [x2 + (sb === 'l' ? -k : k), y2] : [x2, y2 + (sb === 't' ? -k : k)];
+                const d = `M${x1},${y1} C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${x2},${y2}`;
+                const p = document.createElementNS(NS, 'path');
+                p.setAttribute('d', d);
+                p.setAttribute('class', kind);
+                p.setAttribute('marker-end', 'url(#am-' + kind + ')');
+                svg.appendChild(p);
+                for (let j = 0; j < 2; j++) {
+                  const c = document.createElementNS(NS, 'circle');
+                  c.setAttribute('r', '3');
+                  c.setAttribute('class', kind);
+                  const m = document.createElementNS(NS, 'animateMotion');
+                  const dur = kind === 'req' ? 2.2 : 2.8;
+                  m.setAttribute('dur', dur + 's');
+                  m.setAttribute('begin', (-(i * 0.37 + j * dur / 2) % dur) + 's');
+                  m.setAttribute('repeatCount', 'indefinite');
+                  m.setAttribute('path', d);
+                  c.appendChild(m);
+                  svg.appendChild(c);
+                }
+              });
+            }
+            let raf;
+            const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+            new ResizeObserver(schedule).observe(arch);
+            window.addEventListener('resize', schedule);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+            schedule();
+          })();
+          </script>
+        </div>
+</body></html>
